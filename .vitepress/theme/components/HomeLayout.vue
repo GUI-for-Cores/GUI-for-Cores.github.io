@@ -1,10 +1,62 @@
 <script setup>
-import { ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { useData } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import "swiper/css";
 
 import AppEmbed from "./AppEmbed.vue";
+
+const { lang } = useData();
+const isZh = computed(() => lang.value.startsWith("zh"));
+const copyLabel = computed(() =>
+  isZh.value
+    ? { idle: "复制", done: "已复制" }
+    : { idle: "Copy", done: "Copied" },
+);
+
+const installCommands = [
+  {
+    os: "Linux",
+    command: "curl -fsSL https://gui-for-cores.github.io/install.sh | bash",
+  },
+  {
+    os: "Windows",
+    command: "irm https://gui-for-cores.github.io/install.ps1 | iex",
+  },
+];
+
+const visibleCommands = ref([]);
+
+onMounted(() => {
+  const windows = /Windows/i.test(navigator.userAgent);
+  visibleCommands.value = installCommands.filter((item) =>
+    windows ? item.os === "Windows" : item.os === "Linux",
+  );
+});
+
+const copied = ref("");
+
+const copyCommand = async (command) => {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error();
+    await navigator.clipboard.writeText(command);
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = command;
+    textarea.setAttribute("readonly", "");
+    textarea.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, command.length);
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  }
+  copied.value = command;
+  window.setTimeout(() => {
+    if (copied.value === command) copied.value = "";
+  }, 1600);
+};
 
 const apps = [
   { name: "GUI.for.Clash", src: "/apps/gfc/" },
@@ -48,6 +100,27 @@ const selectApp = (index) => {
           </svg>
           mihomo · sing-box
         </span>
+      </div>
+    </template>
+
+    <template #home-hero-actions-after>
+      <div v-if="visibleCommands.length" class="install-commands">
+        <div
+          v-for="item in visibleCommands"
+          :key="item.os"
+          class="install-row"
+        >
+          <span class="install-os">{{ item.os }}</span>
+          <code class="install-cmd">{{ item.command }}</code>
+          <button
+            type="button"
+            class="install-copy"
+            :aria-label="isZh ? `复制 ${item.os} 安装命令` : `Copy ${item.os} install command`"
+            @click="copyCommand(item.command)"
+          >
+            {{ copied === item.command ? copyLabel.done : copyLabel.idle }}
+          </button>
+        </div>
       </div>
     </template>
 
@@ -344,6 +417,93 @@ const selectApp = (index) => {
 
   .app-switcher-tab {
     padding: 4px 10px;
+    font-size: 12px;
+  }
+}
+
+.install-commands {
+  width: min(100%, 640px);
+  margin: 28px auto 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--gfc-border-default);
+  border-radius: var(--gfc-radius-panel);
+  background-color: var(--gfc-surface-2);
+  box-shadow: var(--gfc-shadow-card);
+  -webkit-backdrop-filter: blur(var(--gfc-blur-glass));
+  backdrop-filter: blur(var(--gfc-blur-glass));
+}
+
+.install-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 10px 10px 16px;
+}
+
+.install-row + .install-row {
+  border-top: 1px solid var(--gfc-border-subtle);
+}
+
+.install-os {
+  flex-shrink: 0;
+  width: 5.2em;
+  font-family: var(--gfc-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gfc-text-description);
+}
+
+.install-cmd {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--gfc-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--gfc-text);
+}
+
+.install-copy {
+  flex-shrink: 0;
+  min-width: 4.8em;
+  padding: 6px 12px;
+  border: 1px solid var(--gfc-border-default);
+  border-radius: var(--gfc-radius-pill);
+  background-color: var(--gfc-surface-5);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--gfc-text-description);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.install-copy:hover {
+  border-color: var(--gfc-border-hover);
+  background-color: var(--gfc-surface-1);
+  color: var(--gfc-text);
+}
+
+@media screen and (max-width: 639px) {
+  .install-row {
+    gap: 8px;
+    padding: 10px 8px 10px 12px;
+  }
+
+  .install-os {
+    width: auto;
+    letter-spacing: 0.04em;
+  }
+
+  .install-cmd {
     font-size: 12px;
   }
 }
