@@ -20,6 +20,18 @@
 
 ## 2、Windows
 
+### 脚本安装（推荐）
+
+在 PowerShell 中执行下面命令，按提示选择要安装的程序（GUI.for.Clash 或 GUI.for.SingBox）及各项设置：
+
+```powershell
+irm https://gui-for-cores.github.io/install.ps1 | iex
+```
+
+脚本会下载最新版并校验 sha256，安装到 `%LOCALAPPDATA%\Programs\<程序名>`，并按需创建桌面与开始菜单快捷方式、命令行入口（`gui-for-clash` / `gui-for-singbox`）、注册 `clash://` / `sing-box://` 协议、检查 WebView2 运行时。下载时可填写 GitHub 加速源。之后的升级由程序自行完成，再次执行脚本可修复安装或卸载。
+
+### 手动安装
+
 解压下载的文件，然后移动到任何你想放置的目录；
 
 以 GUI.for.Clash 为例：`D:\MyPrograms\GUI.for.Cores\GUI.for.Clash`；

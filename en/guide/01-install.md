@@ -20,6 +20,18 @@ Check the device's operating system and CPU architecture, download the correspon
 
 ## 2. Windows
 
+### Install via Script (Recommended)
+
+Run the following command in PowerShell, then follow the prompts to choose the application (GUI.for.Clash or GUI.for.SingBox) and options:
+
+```powershell
+irm https://gui-for-cores.github.io/install.ps1 | iex
+```
+
+The script downloads the latest release and verifies its sha256, installs it to `%LOCALAPPDATA%\Programs\<AppName>`, and optionally creates desktop and Start menu shortcuts, a command-line entry (`gui-for-clash` / `gui-for-singbox`), registers the `clash://` / `sing-box://` protocol, and checks the WebView2 runtime. A GitHub mirror can be entered for downloading. Later upgrades are handled by the application itself; run the script again to repair or uninstall.
+
+### Manual Installation
+
 Unzip the downloaded file, and move it to any folder of your choice;
 
 Take GUI.for.Clash as an example: `D:\MyPrograms\GUI.for.Cores\GUI.for.Clash`;
