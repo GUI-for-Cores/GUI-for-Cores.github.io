@@ -60,7 +60,7 @@ jobs:
           git clone --depth=1 https://github.com/GUI-for-Cores/GUI.for.SingBox.git
           (
             cd GUI.for.SingBox/frontend
-            pnpm install
+            pnpm install --no-frozen-lockfile
             pnpm build-only
           )
           mkdir -p .vitepress/dist/apps
@@ -72,7 +72,7 @@ jobs:
           git clone --depth=1 https://github.com/GUI-for-Cores/GUI.for.Clash.git
           (
             cd GUI.for.Clash/frontend
-            pnpm install
+            pnpm install --no-frozen-lockfile
             pnpm build-only
           )
           mkdir -p .vitepress/dist/apps
