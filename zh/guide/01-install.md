@@ -45,6 +45,18 @@ irm https://gui-for-cores.github.io/install.ps1 | iex
 
 ## 3、macOS
 
+### 脚本安装（推荐）
+
+在终端执行下面命令，按提示选择要安装的程序（GUI.for.Clash 或 GUI.for.SingBox）及各项设置：
+
+```bash
+curl -fsSL https://gui-for-cores.github.io/install-macos.sh | bash
+```
+
+脚本会下载最新版并校验 sha256，将 `.app` 安装到 `/Applications`，并清除隔离属性，无需再手动允许打开。下载时可填写 GitHub 加速源。之后的升级由程序自行完成，再次执行脚本可修复安装或卸载。
+
+### 手动安装
+
 双击解压文件，将`解压后`的文件`拖到桌面`，按下列步骤进行：
 
 1、双击运行，提示【无法打开...因为无法验证开发者】，点击取消；

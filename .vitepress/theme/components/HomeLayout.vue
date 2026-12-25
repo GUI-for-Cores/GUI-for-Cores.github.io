@@ -24,15 +24,22 @@ const installCommands = [
     os: "Windows",
     command: "irm https://gui-for-cores.github.io/install.ps1 | iex",
   },
+  {
+    os: "macOS",
+    command: "curl -fsSL https://gui-for-cores.github.io/install-macos.sh | bash",
+  },
 ];
 
 const visibleCommands = ref([]);
 
 onMounted(() => {
-  const windows = /Windows/i.test(navigator.userAgent);
-  visibleCommands.value = installCommands.filter((item) =>
-    windows ? item.os === "Windows" : item.os === "Linux",
-  );
+  const ua = navigator.userAgent;
+  const os = /Windows/i.test(ua)
+    ? "Windows"
+    : /Mac/i.test(ua) && navigator.maxTouchPoints < 2
+      ? "macOS"
+      : "Linux";
+  visibleCommands.value = installCommands.filter((item) => item.os === os);
 });
 
 const copied = ref("");

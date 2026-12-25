@@ -45,6 +45,18 @@ Notes:
 
 ## 3. macOS
 
+### Install via Script (Recommended)
+
+Run the following command in a terminal, then follow the prompts to choose the application (GUI.for.Clash or GUI.for.SingBox) and options:
+
+```bash
+curl -fsSL https://gui-for-cores.github.io/install-macos.sh | bash
+```
+
+The script downloads the latest release and verifies its sha256, installs the `.app` to `/Applications`, and removes the quarantine attribute, so no manual approval is needed. A GitHub mirror can be entered for downloading. Later upgrades are handled by the application itself; run the script again to repair or uninstall.
+
+### Manual Installation
+
 Double click the zip file, move the `unzipped` file to `Desktop`, follow these steps:
 
 1. Double click the executable, The error message "**Cannot open... because the developer cannot be verified**", click Cancel button;
