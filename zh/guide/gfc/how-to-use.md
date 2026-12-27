@@ -52,7 +52,7 @@
 
 ```javascript
 const onGenerate = (config) => {
-  // 按下Ctrl+Shift+F12来查看config里有哪些内容
+  // 在开发者工具的控制台中查看 config 的内容
   console.log(config);
   // 增加域名嗅探字段
   config.sniffer = {

@@ -214,7 +214,7 @@ const onShutdown = () => {
 
 ## Capabilities: Plugins
 
-We demonstrated Plugins.message and Plugins.HttpGet above. So what other capabilities does the `Plugins` object have? Press Ctrl+Shift+F12 in the application interface to open the DevTools, switch to the console tab, type `Plugins`, and press Enter to find out. For more detailed examples, refer to the source code.
+[Open developer tools](./08-skills.md#devtools) in the desktop app and enter `Plugins` in the console to inspect methods such as `Plugins.message` and `Plugins.HttpGet`. Version 2.0 uses Wails v3. Use `Plugins` for desktop features. The old `window.go` and `window.runtime` globals are no longer available.
 
 ## More Examples
 

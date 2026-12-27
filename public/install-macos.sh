@@ -73,7 +73,7 @@ expand_path() {
 }
 
 ARCH=
-OS_NAME=
+OS_VERSION=
 REPO=
 APP_ID=
 LINK_NAME=
@@ -102,7 +102,23 @@ detect_arch() {
 }
 
 detect_os() {
-	OS_NAME="macOS $(sw_vers -productVersion 2>/dev/null || true)"
+	OS_VERSION=$(sw_vers -productVersion 2>/dev/null || true)
+}
+
+check_macos_version() {
+	local minimum
+	minimum=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$1/Contents/Info.plist" 2>/dev/null || true)
+	[ -n "$minimum" ] || return 0
+	[ -n "$OS_VERSION" ] || die "无法检测 macOS 版本，已取消安装。"
+	if ! awk -v current="$OS_VERSION" -v minimum="$minimum" 'BEGIN {
+		split(current, have, "[.]")
+		split(minimum, need, "[.]")
+		for (i = 1; i <= 3; i++) {
+			if (have[i]+0 != need[i]+0) exit (have[i]+0 < need[i]+0)
+		}
+	}'; then
+		die "该版本需要 macOS $minimum 或更高版本。当前为 macOS $OS_VERSION，已取消安装。"
+	fi
 }
 
 select_app() {
@@ -398,6 +414,8 @@ do_install() {
 		die "压缩包中未找到 $APP_ID.app"
 	fi
 
+	check_macos_version "$TMP/extract/$APP_ID.app"
+
 	$SUDO mkdir -p "$dir"
 	$SUDO rm -rf "$app" "$app.bak"
 	$SUDO mv "$TMP/extract/$APP_ID.app" "$app"
@@ -516,7 +534,7 @@ main() {
 	detect_arch
 	detect_os
 	info "GUI.for.Cores 安装脚本"
-	info "检测结果：架构=$ARCH    系统=${OS_NAME:-macOS}"
+	info "检测结果：架构=$ARCH    系统=macOS ${OS_VERSION:-未知}"
 	select_app
 	main_menu
 }

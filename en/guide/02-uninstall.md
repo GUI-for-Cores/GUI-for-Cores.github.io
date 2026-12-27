@@ -8,11 +8,9 @@ In the Settings page, turn off `Run As Admin` and `Startup on Boot`
 
 Completely exit the application, including terminating the core process.
 
-1. Delete the folder: `%APPDATA%\[BinaryName.exe]`
+2. On Windows, you can remove the WebView2 cache in `%APPDATA%\GUI.for.Clash.exe` or `%APPDATA%\GUI.for.SingBox.exe`. If you renamed the executable, look for its filename including `.exe`.
 
-BinaryName is the application's name
-
-1. Delete the data directory (you can keep it if you want)
+3. Optionally remove the data directory.
 
 The data directory is created when the application starts and stores binaries, subscriptions, configurations, rulesets, plugins and scheduled tasks files
 

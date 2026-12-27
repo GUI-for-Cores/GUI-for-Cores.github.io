@@ -37,49 +37,32 @@ jobs:
       - name: Clone Plugin-Hub
         run: |
           git clone --depth=1 https://github.com/GUI-for-Cores/Plugin-Hub.git
-      - uses: pnpm/action-setup@v3 # 如果使用 pnpm，请取消注释
+      - uses: actions/setup-node@v6
         with:
-          version: 9
-      # - uses: oven-sh/setup-bun@v1 # 如果使用 Bun，请取消注释
-      - name: Setup Node
-        uses: actions/setup-node@v4
+          node-version: 24
+      - uses: pnpm/action-setup@v6
         with:
-          node-version: 20
-          cache: pnpm # 或 pnpm / yarn
+          version: 12
       - name: Setup Pages
         uses: actions/configure-pages@v4
-      - name: Install dependencies
-        run: pnpm install # 或 pnpm install / yarn install / bun install
       - name: Build with VitePress
         run: |
-          pnpm run build # 或 pnpm docs:build / yarn docs:build / bun run docs:build
+          pnpm install --frozen-lockfile
+          pnpm run build
           touch .vitepress/dist/.nojekyll
 
-      - name: Build Apps
+      - name: Build browser demos
         run: |
-          git clone --depth=1 https://github.com/GUI-for-Cores/GUI.for.SingBox.git
-          (
-            cd GUI.for.SingBox/frontend
-            pnpm install --no-frozen-lockfile
-            pnpm build-only
-          )
-          mkdir -p .vitepress/dist/apps
-          mv GUI.for.SingBox/frontend/dist .vitepress/dist/apps/gfs
-          cp public/fakeruntime.js .vitepress/dist/apps/gfs
-          wget -O .vitepress/dist/apps/gfs/sing-full.json https://github.com/GUI-for-Cores/Ruleset-Hub/releases/download/latest/sing-full.json
-          sed -i '/<title>/a <script src="./fakeruntime.js"></script>' .vitepress/dist/apps/gfs/index.html
-
-          git clone --depth=1 https://github.com/GUI-for-Cores/GUI.for.Clash.git
-          (
-            cd GUI.for.Clash/frontend
-            pnpm install --no-frozen-lockfile
-            pnpm build-only
-          )
-          mkdir -p .vitepress/dist/apps
-          mv GUI.for.Clash/frontend/dist .vitepress/dist/apps/gfc
-          wget -O .vitepress/dist/apps/gfc/meta-full.json https://github.com/GUI-for-Cores/Ruleset-Hub/releases/download/latest/meta-full.json
-          cp public/fakeruntime.js .vitepress/dist/apps/gfc
-          sed -i '/<title>/a <script src="./fakeruntime.js"></script>' .vitepress/dist/apps/gfc/index.html
+          build_demo() {
+            local repo=$1 id=$2 rules=$3
+            git clone --depth=1 --branch main "https://github.com/GUI-for-Cores/$repo.git" "$repo"
+            pnpm --dir "$repo/frontend" install --frozen-lockfile
+            node demo/build.mjs "$id" "$repo"
+            curl -fsSL --retry 3 "https://github.com/GUI-for-Cores/Ruleset-Hub/releases/download/latest/$rules" \
+              -o ".vitepress/dist/apps/$id/$rules"
+          }
+          build_demo GUI.for.Clash gfc meta-full.json
+          build_demo GUI.for.SingBox gfs sing-full.json
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

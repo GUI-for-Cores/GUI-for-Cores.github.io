@@ -38,9 +38,12 @@ Clicking on `Controller` opens the groups panel, as does scrolling on the OverVi
 
 ## Update the Applications by Clicking on the `Settings` - `About` Button
 
-## Press Ctrl + Shift + F12 to Open DevTools
+## Open developer tools {#devtools}
 
-- The Applications do not have a log system, so no log is recorded. Debugging can be done in the DevTools
+- **Windows and Linux** — Focus the main application window and press `Ctrl + Shift + F12`.
+- **macOS 13.3 and later** — Enable developer features in Safari under Settings → Advanced. Keep the app open and select its web view from Safari’s Develop menu.
+
+Open the console to see frontend errors. Enter `Plugins` to inspect the plugin API available in your build.
 
 ## Press Ctrl + Shift + P to Open Command Palette
 

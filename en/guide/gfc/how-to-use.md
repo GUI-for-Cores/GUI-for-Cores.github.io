@@ -52,7 +52,7 @@ Create a plugin that can be triggered by `onGenerate`. For example:
 
 ```javascript
 const onGenerate = (config) => {
-  // 按下Ctrl+Shift+F12来查看config里有哪些内容
+  // Inspect config in the developer console.
   console.log(config);
   // 增加域名嗅探字段
   config.sniffer = {

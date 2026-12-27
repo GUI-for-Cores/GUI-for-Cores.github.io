@@ -10,11 +10,7 @@
 
 然后彻底退出程序，包括关闭 core 的运行。
 
-2、 删除目录：`%APPDATA%\[BinaryName.exe]`
-
-BinaryName 是程序的名称。
-
-> 这一步是为了删除 Webview2 运行产生的缓存文件。
+2、仅 Windows 用户可按需删除 WebView2 缓存。默认文件夹为 `%APPDATA%\GUI.for.Clash.exe` 或 `%APPDATA%\GUI.for.SingBox.exe`。如果重命名过可执行文件，缓存文件夹会使用对应的文件名（含 `.exe`）。
 
 3、删除数据目录（可保留）
 

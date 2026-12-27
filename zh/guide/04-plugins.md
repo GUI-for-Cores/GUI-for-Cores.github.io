@@ -214,7 +214,7 @@ const onShutdown = () => {
 
 ## 插件能力：Plugins
 
-在上面我们演示了 Plugins.message、Plugins.HttpGet，那么插件对象 Plugins 还有哪些能力呢，你可以在软件界面按下 Ctrl+Shift+F12 打开开发者面板，切换到控制台，输入 Plugins 并回车查看，具体的使用示例可以看源码。
+在桌面客户端[打开开发者工具](./08-skills.md#devtools)，切换到控制台，输入 `Plugins` 并回车，即可查看 `Plugins.message`、`Plugins.HttpGet` 等接口。2.0 版已迁移到 Wails v3。插件应通过 `Plugins` 调用桌面功能，旧版 `window.go` 和 `window.runtime` 不再提供。
 
 ## 高级 API
 

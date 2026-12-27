@@ -2,6 +2,12 @@
 
 > GUI 维护自己的一套配置文件（保存位置 data/profiles.yaml），是对 core 配置文件的进一步包装。这样做的好处是你不必再理会 core 的 breaking change（破坏性修改），因为 GUI 会处理这一切，包括配置文件的自动升级、以及生成适用于稳定版、测试版的配置。
 
+## 桌面端与在线演示
+
+2.0 桌面端通过 Wails v3 将文件操作、进程管理、系统代理等 Go 服务提供给前端。开发时运行 `wails3 dev`，构建时运行 `wails3 build`。两个命令都从客户端仓库根目录执行，服务绑定会自动生成。具体环境要求见 [Clash 构建说明](https://github.com/GUI-for-Cores/GUI.for.Clash/blob/main/build/README.md)和 [SingBox 构建说明](https://github.com/GUI-for-Cores/GUI.for.SingBox/blob/main/build/README.md)。
+
+本站的在线演示用浏览器本地存储模拟文件，使用示例节点展示控制器。启动和停止操作只改变演示状态，不会运行真实内核或修改系统代理。
+
 ## 1、快速开始
 
 当你第一次打开程序，可以看见界面上有个`快速开始`按钮，点击后可以填写订阅链接，保存后 GUI 做了以下几件事：

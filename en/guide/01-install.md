@@ -20,6 +20,8 @@ Check the device's operating system and CPU architecture, download the correspon
 
 ## 2. Windows
 
+The 2.0 desktop app requires Microsoft Edge WebView2. If the system runtime is unavailable, download the Fixed Version for the app's architecture from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Place the original `Microsoft.WebView2.FixedVersionRuntime*.cab` file in the `WebView2` folder inside your [data directory](#_5-directory-dissection), then start the app. In portable mode, use `data\WebView2`.
+
 ### Install via Script (Recommended)
 
 Run the following command in PowerShell, then follow the prompts to choose the application (GUI.for.Clash or GUI.for.SingBox) and options:
@@ -45,6 +47,8 @@ Notes:
 
 ## 3. macOS
 
+The 2.0 desktop app requires macOS 13.0 or later. Choose `darwin-arm64` for Apple silicon or `darwin-amd64` for Intel Macs.
+
 ### Install via Script (Recommended)
 
 Run the following command in a terminal, then follow the prompts to choose the application (GUI.for.Clash or GUI.for.SingBox) and options:
@@ -53,23 +57,21 @@ Run the following command in a terminal, then follow the prompts to choose the a
 curl -fsSL https://gui-for-cores.github.io/install-macos.sh | bash
 ```
 
-The script downloads the latest release and verifies its sha256, installs the `.app` to `/Applications`, and removes the quarantine attribute, so no manual approval is needed. A GitHub mirror can be entered for downloading. Later upgrades are handled by the application itself; run the script again to repair or uninstall.
+The script verifies the download and checks the bundle’s minimum macOS version before replacing an existing installation. It installs the `.app` to `/Applications`, and removes the quarantine attribute, so no manual approval is needed. A GitHub mirror can be entered for downloading. Later upgrades are handled by the application itself; run the script again to repair or uninstall.
 
 ### Manual Installation
 
-Double click the zip file, move the `unzipped` file to `Desktop`, follow these steps:
+Extract the archive and move the entire `.app` bundle into `/Applications`. Open it from Applications. For portable mode, place the `data` folder alongside the bundle and make sure your account can write to that folder.
 
-1. Double click the executable, The error message "**Cannot open... because the developer cannot be verified**", click Cancel button;
-
-2. Go to System Settings - Privacy & Security - Security, "**Cannot be opened because the developer cannot be verified**", click "**Open Anyway**", enter the password to confirm.
-
-Note:
-
-- The unzipped executable must be `moved` at least once (as the example step above, it is moved from Downloads to Desktop), otherwise the executable will not have the `permission to write`
+If macOS cannot verify the developer, confirm that you downloaded the app from the project’s GitHub Releases page. Then look for **Open Anyway** in **System Settings → Privacy & Security**.
 
 ## 4. Linux
 
-> Only tested on Ubuntu 22.04.4, if you are on other distributions, download the same file and try to run it.
+The 2.0 desktop app uses GTK 3 and WebKitGTK 4.1. The installer checks for both libraries. On Debian or Ubuntu, you can also install them manually.
+
+```bash
+sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0
+```
 
 ### Install via Script (Recommended)
 

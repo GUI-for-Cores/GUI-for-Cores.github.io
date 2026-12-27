@@ -1,6 +1,10 @@
 # How it works
 
-Now let's understand how the application works by configuring and starting it normally
+## Desktop apps and browser demos
+
+In 2.0, Wails v3 exposes Go services for files, processes and system proxy settings to the frontend. Run `wails3 dev` for development or `wails3 build` to build the desktop app from the root of either client repository. Both commands generate the service bindings. See the build notes for [Clash](https://github.com/GUI-for-Cores/GUI.for.Clash/blob/main/build/README.md) and [SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox/blob/main/build/README.md).
+
+The demos on this site use browser storage for files and sample nodes for the controller. Starting or stopping a simulated core leaves your computer’s processes and proxy settings unchanged.
 
 ## 1. Getting Started
 

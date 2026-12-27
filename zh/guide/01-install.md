@@ -20,6 +20,8 @@
 
 ## 2、Windows
 
+2.0 桌面版需要 Microsoft Edge WebView2 运行时。如果系统运行时不可用，可从 [微软下载页](https://developer.microsoft.com/microsoft-edge/webview2/) 下载与应用架构匹配的固定版本，将原名为 `Microsoft.WebView2.FixedVersionRuntime*.cab` 的文件放入[数据目录](#_5、目录详解)下的 `WebView2` 文件夹，再启动程序。便携版的路径为 `data\WebView2`。
+
 ### 脚本安装（推荐）
 
 在 PowerShell 中执行下面命令，按提示选择要安装的程序（GUI.for.Clash 或 GUI.for.SingBox）及各项设置：
@@ -45,6 +47,8 @@ irm https://gui-for-cores.github.io/install.ps1 | iex
 
 ## 3、macOS
 
+2.0 桌面版要求 macOS 13.0 或更高版本。Apple 芯片请选择 `darwin-arm64`，Intel 处理器请选择 `darwin-amd64`。
+
 ### 脚本安装（推荐）
 
 在终端执行下面命令，按提示选择要安装的程序（GUI.for.Clash 或 GUI.for.SingBox）及各项设置：
@@ -53,23 +57,21 @@ irm https://gui-for-cores.github.io/install.ps1 | iex
 curl -fsSL https://gui-for-cores.github.io/install-macos.sh | bash
 ```
 
-脚本会下载最新版并校验 sha256，将 `.app` 安装到 `/Applications`，并清除隔离属性，无需再手动允许打开。下载时可填写 GitHub 加速源。之后的升级由程序自行完成，再次执行脚本可修复安装或卸载。
+脚本会下载并校验安装包，在替换旧程序前检查包内声明的最低系统版本，然后将 `.app` 安装到 `/Applications`，并清除隔离属性，无需再手动允许打开。下载时可填写 GitHub 加速源。之后的升级由程序自行完成，再次执行脚本可修复安装或卸载。
 
 ### 手动安装
 
-双击解压文件，将`解压后`的文件`拖到桌面`，按下列步骤进行：
+解压后将 `.app` 拖入 `/Applications`，再从“应用程序”中打开。请保留完整的应用包。若使用便携模式，`data` 目录应与 `.app` 同级，且当前用户需要有写入权限。
 
-1、双击运行，提示【无法打开...因为无法验证开发者】，点击取消；
-
-2、系统设置 - 隐私与安全性 - 安全性，【已阻止使用...因为来自身份不明的开发者】，点击【仍要打开】，输入密码并二次确认。
-
-注意事项：
-
-- 解压后的程序必须`移动`一次（例如上面，从下载文件夹移动到了桌面），否则运行后没有【写入权限】
+如果 macOS 提示无法验证开发者，先确认文件来自项目的 GitHub Releases，再前往“系统设置 → 隐私与安全性”查看“仍要打开”选项。
 
 ## 4、Linux
 
-> 只测试了 Ubuntu 22.04.4，如果你是其他发行版，也可以下载该目标文件，尝试运行。
+2.0 桌面版使用 GTK 3 和 WebKitGTK 4.1。安装脚本会检查这两项依赖。在 Debian 或 Ubuntu 上也可手动安装。
+
+```bash
+sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0
+```
 
 ### 脚本安装（推荐）
 
